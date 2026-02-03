@@ -1,0 +1,134 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TestContestSystem</name>
+    </assembly>
+    <members>
+        <member name="T:TestContestSystem.CreatureTests">
+            <summary>
+            Test fixture for testing Creature classes and their functionality.
+            
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.CreatureTests.Setup">
+            <summary>
+            Setup method that runs before each test to initialize test data.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.CreatureTests.Test1_Witch_CreationAndProperties">
+            <summary>
+            Tests that Witch creature creation correctly sets all properties.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.CreatureTests.Test2_Witch_PerformAndLaugh">
+            <summary>
+            Tests that Witch's Perform and Laugh methods return correct strings.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.CreatureTests.Test3_Ghost_CreationAndProperties">
+            <summary>
+            Tests that Ghost creature creation and behavior methods work correctly.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.CreatureTests.Test4_Skeleton_CreationAndProperties">
+            <summary>
+            Tests that Skeleton creature creation and behavior methods work correctly.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.CreatureTests.Test5_Creature_ApproveChangesStatus">
+            <summary>
+            Tests that Approve() method changes creature status from Pending to Approved.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.CreatureTests.Test6_Creature_ImmutableState">
+            <summary>
+            Tests the immutable state management of creatures.
+            </summary>
+        </member>
+        <member name="T:TestContestSystem.FactoryAndDataTests">
+            <summary>
+            Test fixture for testing CreatureFactory and DataManager classes.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.FactoryAndDataTests.Test7_CreatureFactory_ValidTypes">
+            <summary>
+            Tests that CreatureFactory creates correct creature types for valid inputs.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.FactoryAndDataTests.Test8_CreatureFactory_InvalidTypeThrows">
+            <summary>
+            Tests that CreatureFactory throws ArgumentException for invalid creature type.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.FactoryAndDataTests.Test9_DataManager_SingletonPattern">
+            <summary>
+            Tests that DataManager implements Singleton pattern correctly.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.FactoryAndDataTests.Test10_DataManager_RegisterUser">
+            <summary>
+            Tests that DataManager.RegisterUser successfully registers a new user.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.FactoryAndDataTests.Test11_DataManager_DuplicateUsernameReturnsNull">
+            <summary>
+            Tests that DataManager returns null when registering duplicate username.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.FactoryAndDataTests.Test12_DataManager_LoginValidUser">
+            <summary>
+            Tests that DataManager.Login returns correct user with valid credentials.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.FactoryAndDataTests.Test13_DataManager_LoginInvalidPassword">
+            <summary>
+            Tests that DataManager.Login returns null with invalid password.
+            </summary>
+        </member>
+        <member name="T:TestContestSystem.ContestAndVoteTests">
+            <summary>
+            Test fixture for testing Contest and Vote functionality.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.ContestAndVoteTests.Test14_Contest_RegisterCreature">
+            <summary>
+            Tests that contest registration adds creature and makes it immutable.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.ContestAndVoteTests.Test15_Contest_RegisterWhenNotOpenThrows">
+            <summary>
+            Tests that registering creature to non-open contest throws InvalidOperationException.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.ContestAndVoteTests.Test16_Vote_CreationAndProperties">
+            <summary>
+            Tests Vote creation with multiple criteria and total score calculation.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.ContestAndVoteTests.Test17_Vote_CannotVoteForOwnCreature">
+            <summary>
+            Tests that user cannot vote for their own creature.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.ContestAndVoteTests.Test18_Vote_RatingClamping">
+            <summary>
+            Tests that vote ratings are clamped to valid range (1-10).
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.ContestAndVoteTests.Test19_DataManager_RegisterWithEmptyUsername">
+            <summary>
+            Tests that DataManager accepts empty username (identifies validation gap).
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.ContestAndVoteTests.Test20_Contest_UnregisterNonRegisteredCreature">
+            <summary>
+            Tests that unregistering non-registered creature does nothing gracefully.
+            </summary>
+        </member>
+        <member name="M:TestContestSystem.ContestAndVoteTests.Test21_ViewModel_CannotCreateCreatureWhenNotLoggedIn">
+            <summary>
+            Tests that ViewModel prevents creature creation when user is not logged in.
+            </summary>
+        </member>
+    </members>
+</doc>

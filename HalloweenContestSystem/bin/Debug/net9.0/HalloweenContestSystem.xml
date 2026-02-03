@@ -1,0 +1,957 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HalloweenContestSystem</name>
+    </assembly>
+    <members>
+        <member name="T:HalloweenContestSystem.Contest">
+            <summary>
+            Represents a contest.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.Contest.Name">
+            <summary>
+            Contest name.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.Contest.Description">
+            <summary>
+            Contest description.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.Contest.Criteria">
+            <summary>
+            Contest criteria.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.Contest.Status">
+            <summary>
+            Contest status.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.Contest.RegisteredCreatures">
+            <summary>
+            Registered creatures.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.Contest.Votes">
+            <summary>
+            Contest votes.
+            </summary>
+        </member>
+        <member name="E:HalloweenContestSystem.Contest.PropertyChanged">
+            <summary>
+            Property changed event.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.Contest.RegisterCreature(HalloweenContestSystem.Creature)">
+            <summary>
+            Registers a creature.
+            </summary>
+            <param name="c">Creature to register.</param>
+            <exception cref="T:System.InvalidOperationException">Thrown if contest not open.</exception>
+        </member>
+        <member name="M:HalloweenContestSystem.Contest.UnregisterCreature(HalloweenContestSystem.Creature)">
+            <summary>
+            Unregisters a creature.
+            </summary>
+            <param name="c">Creature to unregister.</param>
+        </member>
+        <member name="M:HalloweenContestSystem.Contest.Open">
+            <summary>
+            Opens the contest.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.Contest.Close">
+            <summary>
+            Closes the contest.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.Contest.Cancel">
+            <summary>
+            Cancels the contest.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.Contest.OnPropertyChanged(System.String)">
+            <summary>
+            Raises property changed event.
+            </summary>
+            <param name="name">Property name.</param>
+        </member>
+        <member name="T:HalloweenContestSystem.ContestStatus">
+            <summary>
+            Contest lifecycle status.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ContestStatus.Created">
+            <summary>
+            Contest created.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ContestStatus.Open">
+            <summary>
+            Contest open.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ContestStatus.Closed">
+            <summary>
+            Contest closed.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ContestStatus.Cancelled">
+            <summary>
+            Contest cancelled.
+            </summary>
+        </member>
+        <member name="T:HalloweenContestSystem.Creature">
+            <summary>
+            Base class for creatures.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.Creature.Name">
+            <summary>
+            Creature's name.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.Creature.Owner">
+            <summary>
+            Creature's owner.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.Creature.Status">
+            <summary>
+            Creature's approval status.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.Creature.IsImmutable">
+            <summary>
+            Whether creature is immutable.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.Creature.IsEditable">
+            <summary>
+            Whether creature is editable.
+            </summary>
+        </member>
+        <member name="E:HalloweenContestSystem.Creature.PropertyChanged">
+            <summary>
+            Property changed event.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.Creature.PerformText">
+            <summary>
+            Performance text for binding.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.Creature.LaughText">
+            <summary>
+            Laugh text for binding.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.Creature.#ctor(System.String,HalloweenContestSystem.User)">
+            <summary>
+            Initializes a new creature.
+            </summary>
+            <param name="name">Creature name.</param>
+            <param name="owner">Creature owner.</param>
+        </member>
+        <member name="M:HalloweenContestSystem.Creature.Laugh">
+            <summary>
+            Returns creature's laugh.
+            </summary>
+            <returns>Laugh sound.</returns>
+        </member>
+        <member name="M:HalloweenContestSystem.Creature.Perform">
+            <summary>
+            Performs creature's special action.
+            </summary>
+            <returns>Performance description.</returns>
+        </member>
+        <member name="M:HalloweenContestSystem.Creature.Approve">
+            <summary>
+            Approves the creature.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.Creature.MakeImmutable">
+            <summary>
+            Makes creature immutable.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.Creature.MakeMutable">
+            <summary>
+            Makes creature mutable.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.Creature.OnPropertyChanged(System.String)">
+            <summary>
+            Raises property changed event.
+            </summary>
+            <param name="propertyName">Property name.</param>
+        </member>
+        <member name="T:HalloweenContestSystem.CreatureStatus">
+            <summary>
+            Creature approval status.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.CreatureStatus.Pending">
+            <summary>
+            Creature is pending approval.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.CreatureStatus.Approved">
+            <summary>
+            Creature is approved and visible.
+            </summary>
+        </member>
+        <member name="T:HalloweenContestSystem.CreatureFactory">
+            <summary>
+            Factory for creating creatures.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.CreatureFactory.Create(System.String,System.String,HalloweenContestSystem.User)">
+            <summary>
+            Creates a creature of the specified type.
+            </summary>
+            <param name="type">The creature type.</param>
+            <param name="name">The creature name.</param>
+            <param name="owner">The creature owner.</param>
+            <returns>The created creature.</returns>
+            <exception cref="T:System.ArgumentException">Thrown for unknown creature types.</exception>
+        </member>
+        <member name="T:HalloweenContestSystem.DataManager">
+            <summary>
+            Central data management class.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.DataManager.Instance">
+            <summary>
+            Gets the singleton instance.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.DataManager.Users">
+            <summary>
+            List of all users.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.DataManager.Creatures">
+            <summary>
+            List of all creatures.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.DataManager.Contests">
+            <summary>
+            List of all contests.
+            </summary>
+        </member>
+        <member name="E:HalloweenContestSystem.DataManager.DataChanged">
+            <summary>
+            Event raised when data changes.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.DataManager.NotifyChange">
+            <summary>
+            Notifies listeners of data changes.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.DataManager.RegisterUser(System.String,System.String,System.String,System.String,System.Boolean)">
+            <summary>
+            Registers a new user.
+            </summary>
+            <param name="name">User's name.</param>
+            <param name="email">User's email.</param>
+            <param name="username">Username.</param>
+            <param name="password">Password.</param>
+            <param name="organizer">True if user is organizer.</param>
+            <returns>The created user, or null if username exists.</returns>
+        </member>
+        <member name="M:HalloweenContestSystem.DataManager.Login(System.String,System.String)">
+            <summary>
+            Attempts to log in a user.
+            </summary>
+            <param name="username">Username.</param>
+            <param name="password">Password.</param>
+            <returns>The logged-in user, or null.</returns>
+        </member>
+        <member name="M:HalloweenContestSystem.DataManager.GetOpenContests">
+            <summary>
+            Gets all open contests.
+            </summary>
+            <returns>Enumerable of open contests.</returns>
+        </member>
+        <member name="M:HalloweenContestSystem.DataManager.GetApprovedCreatures">
+            <summary>
+            Gets all approved creatures.
+            </summary>
+            <returns>Enumerable of approved creatures.</returns>
+        </member>
+        <member name="M:HalloweenContestSystem.DataManager.CreateContest(System.String,System.String,System.Collections.Generic.IEnumerable{System.String},HalloweenContestSystem.Organizer)">
+            <summary>
+            Creates a new contest.
+            </summary>
+            <param name="name">Contest name.</param>
+            <param name="description">Contest description.</param>
+            <param name="criteria">Contest criteria.</param>
+            <param name="owner">The organizer owner.</param>
+            <returns>The created contest.</returns>
+        </member>
+        <member name="M:HalloweenContestSystem.DataManager.FinalizeContest(HalloweenContestSystem.Contest)">
+            <summary>
+            Finalizes a contest and computes results.
+            </summary>
+            <param name="contest">The contest to finalize.</param>
+            <returns>Ordered results with creature and average score.</returns>
+        </member>
+        <member name="M:HalloweenContestSystem.DataManager.CastVote(HalloweenContestSystem.Contest,HalloweenContestSystem.Vote)">
+            <summary>
+            Casts a vote in a contest.
+            </summary>
+            <param name="contest">The contest to vote in.</param>
+            <param name="vote">The vote to cast.</param>
+            <exception cref="T:System.InvalidOperationException">Thrown if contest not open or user already voted.</exception>
+        </member>
+        <member name="T:HalloweenContestSystem.DummyAuthService">
+            <summary>
+            Minimal in-memory authentication service.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.DummyAuthService.Login(System.String,System.String)">
+            <summary>
+            Attempts to log in a user.
+            </summary>
+            <param name="username">The username.</param>
+            <param name="password">The password (ignored).</param>
+            <returns>True if user exists.</returns>
+        </member>
+        <member name="M:HalloweenContestSystem.DummyAuthService.Register(System.String,System.String,System.String)">
+            <summary>
+            Registers a new user.
+            </summary>
+            <param name="username">The username.</param>
+            <param name="password">The password.</param>
+            <param name="email">The email.</param>
+            <returns>True if registration succeeded.</returns>
+        </member>
+        <member name="T:HalloweenContestSystem.Ghost">
+            <summary>Ghost creature.</summary>
+        </member>
+        <member name="M:HalloweenContestSystem.Ghost.#ctor(System.String,HalloweenContestSystem.User)">
+            <summary>Create a new Ghost.</summary>
+        </member>
+        <member name="M:HalloweenContestSystem.Ghost.Laugh">
+            <summary>Returns the ghost's signature laugh.</summary>
+        </member>
+        <member name="M:HalloweenContestSystem.Ghost.Perform">
+            <summary>
+            Returns the performance description for a ghost.
+            Must showcase supernatural behaviors (per exam instructions).
+            </summary>
+        </member>
+        <member name="T:HalloweenContestSystem.IAuthService">
+            <summary>
+            Abstracts authentication to satisfy the "delegate to third-party" rubric requirement.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.IAuthService.Login(System.String,System.String)">
+            <summary>Attempts to login. Returns true if credentials are valid.</summary>
+        </member>
+        <member name="M:HalloweenContestSystem.IAuthService.Register(System.String,System.String,System.String)">
+            <summary>Registers a user with the auth provider (dummy here).</summary>
+        </member>
+        <member name="T:HalloweenContestSystem.Organizer">
+            <summary>Organizer user who can create contests.</summary>
+        </member>
+        <member name="P:HalloweenContestSystem.Organizer.MyContests">
+            <summary>Contests this organizer manages.</summary>
+        </member>
+        <member name="T:HalloweenContestSystem.RegularUser">
+            <summary>Regular user with creature ownership.</summary>
+        </member>
+        <member name="P:HalloweenContestSystem.RegularUser.MyCreatures">
+            <summary>Creatures owned by this user.</summary>
+        </member>
+        <member name="T:HalloweenContestSystem.Skeleton">
+            <summary>Skeleton creature.</summary>
+        </member>
+        <member name="M:HalloweenContestSystem.Skeleton.#ctor(System.String,HalloweenContestSystem.User)">
+            <summary>Create a new Skeleton.</summary>
+        </member>
+        <member name="M:HalloweenContestSystem.Skeleton.Laugh">
+            <summary>Returns the skeleton's laugh.</summary>
+        </member>
+        <member name="M:HalloweenContestSystem.Skeleton.Perform">
+            <summary>
+            Returns the performance description for a skeleton.
+            Must showcase movements of the bones (per exam instructions).
+            </summary>
+        </member>
+        <member name="T:HalloweenContestSystem.User">
+            <summary>Base user for the system.</summary>
+        </member>
+        <member name="P:HalloweenContestSystem.User.Name">
+            <summary>Full name.</summary>
+        </member>
+        <member name="P:HalloweenContestSystem.User.Email">
+            <summary>Email address.</summary>
+        </member>
+        <member name="P:HalloweenContestSystem.User.Username">
+            <summary>Unique username.</summary>
+        </member>
+        <member name="P:HalloweenContestSystem.User.Password">
+            <summary>Plain password (demo only). Do not store in real apps.</summary>
+        </member>
+        <member name="P:HalloweenContestSystem.User.IsOrganizer">
+            <summary>True if this user has organizer privileges.</summary>
+        </member>
+        <member name="T:HalloweenContestSystem.ViewModels.ContestResult">
+            <summary>
+            Contest result showing creature and average score (feature 15).
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.ContestResult.Creature">
+            <summary>
+            Creature that received this score.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.ContestResult.AverageScore">
+            <summary>
+            Average score across all votes for this creature.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.ViewModels.ContestResult.#ctor(HalloweenContestSystem.Creature,System.Double)">
+            <summary>
+            Creates a new contest result.
+            </summary>
+            <param name="creature">Creature.</param>
+            <param name="averageScore">Average score.</param>
+        </member>
+        <member name="T:HalloweenContestSystem.ViewModels.MainWindowViewModel">
+            <summary>
+            ViewModel for the main window managing the Halloween contest system.
+            Handles user authentication, creature management, contest management, voting, and results computation.
+            Implements the MVVM pattern to separate UI logic from business logic.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._dataManager">
+            <summary>
+            Singleton instance of the data manager handling data operations.
+            Uses the Singleton pattern to ensure only one instance exists throughout the application.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._authService">
+            <summary>
+            Authentication service used to register and login users.
+            Follows the Dependency Inversion Principle by depending on an abstraction (IAuthService).
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.PendingCreatures">
+            <summary>
+            Collection of creatures pending approval by organizers.
+            Implements the Observer pattern through ObservableCollection for UI data binding.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.ApproveCreatureCommand">
+            <summary>
+            Command to approve a pending creature for public visibility.
+            Uses ReactiveUI's ReactiveCommand for reactive programming patterns.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.ViewModels.MainWindowViewModel.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:HalloweenContestSystem.ViewModels.MainWindowViewModel"/> class with a dummy authentication service.
+            Provides a default constructor for design-time or testing scenarios.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.ViewModels.MainWindowViewModel.#ctor(HalloweenContestSystem.IAuthService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:HalloweenContestSystem.ViewModels.MainWindowViewModel"/> class with the specified authentication service.
+            </summary>
+            <param name="auth">The authentication service implementation to use.</param>
+            <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="auth"/> is null.</exception>
+        </member>
+        <member name="M:HalloweenContestSystem.ViewModels.MainWindowViewModel.OnDataChanged(System.Object,System.EventArgs)">
+            <summary>
+            Handles the DataChanged event from DataManager to refresh all UI data.
+            Implements the Observer pattern for reactive data updates.
+            </summary>
+            <param name="sender">The source of the event.</param>
+            <param name="e">An EventArgs that contains no event data.</param>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._contestRegMessage">
+            <summary>
+            Message displayed during creature registration for contests operations.
+            Uses ReactiveUI property change notification.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.ContestRegMessage">
+            <summary>
+            Gets or sets the message displayed during creature registration for contests.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._selectedTabIndex">
+            <summary>
+            Index of the currently selected tab in the main window.
+            Used for navigation between different views (Registration, Creature Management, etc.).
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.SelectedTabIndex">
+            <summary>
+            Gets or sets the index of the currently selected tab.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.OpenContests">
+            <summary>
+            Collection of all currently open contests available for voting and registration.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.AllContests">
+            <summary>
+            Collection of all contests in the system regardless of status.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.ApprovedCreatures">
+            <summary>
+            Collection of all creatures that have been approved by organizers.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.MyCreatures">
+            <summary>
+            Collection of creatures belonging to the currently logged-in regular user.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._currentUser">
+            <summary>
+            The currently logged-in user, or null if no user is logged in.
+            Implements the State pattern through different user types (RegularUser, Organizer).
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.CurrentUser">
+            <summary>
+            Gets or sets the currently logged-in user.
+            When set, triggers a refresh of all UI data and updates dependent properties.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.IsOrganizerLoggedIn">
+            <summary>
+            Gets a value indicating whether an organizer is currently logged in.
+            Used to enable/disable organizer-specific features in the UI.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._registerName">
+            <summary>
+            User's name input during registration.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.RegisterName">
+            <summary>
+            Gets or sets the name input during user registration.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._registerEmail">
+            <summary>
+            User's email input during registration.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.RegisterEmail">
+            <summary>
+            Gets or sets the email input during user registration.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._registerUserNameInput">
+            <summary>
+            Username input during registration or login.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.RegisterUserNameInput">
+            <summary>
+            Gets or sets the username input during registration or login.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._registerPassword">
+            <summary>
+            Password input during registration or login.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.RegisterPassword">
+            <summary>
+            Gets or sets the password input during registration or login.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._registerMessage">
+            <summary>
+            Message displayed during registration/login operations.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.RegisterMessage">
+            <summary>
+            Gets or sets the message displayed during registration/login operations.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._creatureName">
+            <summary>
+            Name of the creature being created.
+            Default value is "Spooky Witch" for better UX.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.CreatureName">
+            <summary>
+            Gets or sets the name of the creature being created.
+            When set, updates the CanCreateCreature property.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._selectedCreatureTypeIndex">
+            <summary>
+            Index of the selected creature type in the UI dropdown.
+            0 = witch, 1 = ghost, 2 = skeleton.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.SelectedCreatureTypeIndex">
+            <summary>
+            Gets or sets the index of the selected creature type.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._newContestName">
+            <summary>
+            Name of the new contest being created.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.NewContestName">
+            <summary>
+            Gets or sets the name of the new contest being created.
+            When set, updates the CanCreateContest property.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._newContestDescription">
+            <summary>
+            Description of the new contest being created.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.NewContestDescription">
+            <summary>
+            Gets or sets the description of the new contest being created.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._newContestCriteriaText">
+            <summary>
+            Criteria text for the new contest, entered as comma-separated values.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.NewContestCriteriaText">
+            <summary>
+            Gets or sets the criteria text for the new contest.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._selectedContestForManagement">
+            <summary>
+            The contest currently selected for management operations (register/unregister creatures).
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.SelectedContestForManagement">
+            <summary>
+            Gets or sets the contest currently selected for management operations.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._selectedCreatureToRegister">
+            <summary>
+            The creature currently selected for registration to a contest.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.SelectedCreatureToRegister">
+            <summary>
+            Gets or sets the creature currently selected for registration to a contest.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._selectedVotingContest">
+            <summary>
+            The contest currently selected for voting.
+            When set, rebuilds the voting ratings UI.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.SelectedVotingContest">
+            <summary>
+            Gets or sets the contest currently selected for voting.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._selectedVotingCreature">
+            <summary>
+            The creature currently selected for voting.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.SelectedVotingCreature">
+            <summary>
+            Gets or sets the creature currently selected for voting.
+            When set, updates the CanSubmitVote property.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.VotingRatings">
+            <summary>
+            Collection of rating entries for the current voting session.
+            Each entry corresponds to one criterion of the selected contest.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._selectedContestForResults">
+            <summary>
+            The contest currently selected for results computation.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.SelectedContestForResults">
+            <summary>
+            Gets or sets the contest currently selected for results computation.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.CurrentResults">
+            <summary>
+            Collection of computed results for the selected contest.
+            Each result contains a creature and its average score.
+            </summary>
+        </member>
+        <member name="F:HalloweenContestSystem.ViewModels.MainWindowViewModel._voteMessage">
+            <summary>
+            Message displayed during voting operations.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.VoteMessage">
+            <summary>
+            Gets or sets the message displayed during voting operations.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.RegisterCommand">
+            <summary>
+            Command to register a new user or login an existing user.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.CreateCreatureCommand">
+            <summary>
+            Command to create a new creature.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.CreateContestCommand">
+            <summary>
+            Command to create a new contest (organizer only).
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.OpenContestCommand">
+            <summary>
+            Command to open a contest for registration (organizer only).
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.CancelContestCommand">
+            <summary>
+            Command to cancel a contest (organizer only).
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.FinalizeContestCommand">
+            <summary>
+            Command to finalize a contest and compute results (organizer only).
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.RegisterCreatureCommand">
+            <summary>
+            Command to register a selected creature for a selected contest.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.UnregisterCreatureCommand">
+            <summary>
+            Command to unregister a selected creature from a selected contest.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.SubmitVoteCommand">
+            <summary>
+            Command to submit a vote for a creature in a contest.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.ComputeResultsCommand">
+            <summary>
+            Command to compute and display results for a selected contest.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.ViewModels.MainWindowViewModel.RefreshEverything">
+            <summary>
+            Refreshes all collections and UI data from the DataManager.
+            Implements the Update method pattern for synchronizing ViewModel state with Model data.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.ViewModels.MainWindowViewModel.RegisterAndLogin">
+            <summary>
+            Handles user registration or login based on input fields.
+            First attempts login, then falls back to registration if login fails.
+            </summary>
+            <remarks>
+            This method implements the Template Method pattern for authentication flow.
+            </remarks>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.CanCreateCreature">
+            <summary>
+            Gets a value indicating whether a creature can be created.
+            Requires a logged-in user and a non-empty creature name.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.ViewModels.MainWindowViewModel.CreateCreature">
+            <summary>
+            Creates a new creature using the Factory pattern.
+            The creature is initially in pending status and belongs to the current user.
+            </summary>
+            <exception cref="T:System.InvalidOperationException">Thrown when no user is logged in or creature name is empty.</exception>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.CanCreateContest">
+            <summary>
+            Gets a value indicating whether a contest can be created.
+            Requires a logged-in organizer and a non-empty contest name.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.ViewModels.MainWindowViewModel.CreateContest">
+            <summary>
+            Creates a new contest with the specified name, description, and criteria.
+            Only organizers can create contests.
+            </summary>
+            <exception cref="T:System.InvalidOperationException">Thrown when no organizer is logged in or contest name is empty.</exception>
+        </member>
+        <member name="M:HalloweenContestSystem.ViewModels.MainWindowViewModel.OpenContest(HalloweenContestSystem.Contest)">
+            <summary>
+            Opens a contest for creature registration and voting.
+            </summary>
+            <param name="contest">The contest to open.</param>
+            <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="contest"/> is null.</exception>
+        </member>
+        <member name="M:HalloweenContestSystem.ViewModels.MainWindowViewModel.CancelContest(HalloweenContestSystem.Contest)">
+            <summary>
+            Cancels a contest and notifies all participants.
+            </summary>
+            <param name="contest">The contest to cancel.</param>
+            <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="contest"/> is null.</exception>
+        </member>
+        <member name="M:HalloweenContestSystem.ViewModels.MainWindowViewModel.FinalizeContest(HalloweenContestSystem.Contest)">
+            <summary>
+            Finalizes a contest, computing final results and declaring winners.
+            </summary>
+            <param name="contest">The contest to finalize.</param>
+        </member>
+        <member name="M:HalloweenContestSystem.ViewModels.MainWindowViewModel.RegisterSelectedCreatureForContest">
+            <summary>
+            Registers the selected creature for the selected contest.
+            Validates selections and handles registration errors gracefully.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.ViewModels.MainWindowViewModel.UnregisterSelectedCreatureFromContest">
+            <summary>
+            Unregisters the selected creature from the selected contest.
+            Validates selections before performing the operation.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.ViewModels.MainWindowViewModel.RebuildVotingRatings">
+            <summary>
+            Rebuilds the voting ratings collection based on the selected contest's criteria.
+            Initializes each rating with a default score of 5.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.MainWindowViewModel.CanSubmitVote">
+            <summary>
+            Gets a value indicating whether a vote can be submitted.
+            Requires a selected contest, selected creature, and logged-in user.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.ViewModels.MainWindowViewModel.SubmitVote">
+            <summary>
+            Submits a vote for the selected creature in the selected contest.
+            Validates that users cannot vote for their own creatures.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.ViewModels.MainWindowViewModel.ComputeResults">
+            <summary>
+            Computes and displays results for the selected contest.
+            Clears previous results before computing new ones.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.ViewModels.MainWindowViewModel.ApproveCreature(HalloweenContestSystem.Creature)">
+            <summary>
+            Approves a pending creature, making it publicly visible.
+            Only organizers should have access to this functionality.
+            </summary>
+            <param name="creature">The creature to approve.</param>
+            <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="creature"/> is null.</exception>
+        </member>
+        <member name="T:HalloweenContestSystem.ViewModels.RatingEntry">
+            <summary>
+            Single criterion rating for voting UI.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.RatingEntry.Criterion">
+            <summary>
+            Criterion name.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.RatingEntry.Score">
+            <summary>
+            Score for this criterion.
+            </summary>
+        </member>
+        <member name="P:HalloweenContestSystem.ViewModels.RatingEntry.ScoreText">
+            <summary>
+            Score as text.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.ViewModels.RatingEntry.#ctor(System.String,System.Int32)">
+            <summary>
+            Creates a new rating entry.
+            </summary>
+            <param name="criterion">Criterion name.</param>
+            <param name="initialScore">Initial score.</param>
+        </member>
+        <member name="T:HalloweenContestSystem.ViewModels.ViewModelBase">
+            <summary>
+            Base class for all ViewModels in the application.
+            Inherits from <see cref="T:ReactiveUI.ReactiveObject"/> to provide
+            property change notification support used by data binding.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.Views.MainWindow.InitializeComponent(System.Boolean,System.Boolean)">
+            <summary>
+            Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+            </summary>
+            <param name="loadXaml">Should the XAML be loaded into the component.</param>
+            <param name="attachDevTools">Should the dev tools be attached.</param>
+        </member>
+        <member name="T:HalloweenContestSystem.Vote">
+            <summary>Represents a vote (ratings per criterion) for a creature by a user.</summary>
+        </member>
+        <member name="P:HalloweenContestSystem.Vote.Creature">
+            <summary>Creature being voted for.</summary>
+        </member>
+        <member name="P:HalloweenContestSystem.Vote.Voter">
+            <summary>User who cast the vote.</summary>
+        </member>
+        <member name="P:HalloweenContestSystem.Vote.Ratings">
+            <summary>Ratings per criterion (1..10).</summary>
+        </member>
+        <member name="P:HalloweenContestSystem.Vote.TotalScore">
+            <summary>Total numeric score (sum of ratings).</summary>
+        </member>
+        <member name="M:HalloweenContestSystem.Vote.#ctor(HalloweenContestSystem.Creature,HalloweenContestSystem.User,System.Collections.Generic.Dictionary{System.String,System.Int32})">
+            <summary>Create a new Vote.</summary>
+            <exception cref="T:System.InvalidOperationException">If user votes for own creature.</exception>
+        </member>
+        <member name="T:HalloweenContestSystem.Witch">
+            <summary>
+            Represents a Witch creature.
+            </summary>
+        </member>
+        <member name="M:HalloweenContestSystem.Witch.#ctor(System.String,HalloweenContestSystem.User)">
+            <summary>
+            Initializes a new Witch instance.
+            </summary>
+            <param name="name">The witch's name.</param>
+            <param name="owner">The witch's owner.</param>
+        </member>
+        <member name="M:HalloweenContestSystem.Witch.Laugh">
+            <summary>
+            Returns the witch's laugh sound.
+            </summary>
+            <returns>The witch's laugh: "Cackle!"</returns>
+        </member>
+        <member name="M:HalloweenContestSystem.Witch.Perform">
+            <summary>
+            Performs the witch's special action.
+            </summary>
+            <returns>A description of the witch's magical performance.</returns>
+        </member>
+    </members>
+</doc>

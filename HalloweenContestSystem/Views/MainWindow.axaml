@@ -1,0 +1,397 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:HalloweenContestSystem.ViewModels"
+        xmlns:models="using:HalloweenContestSystem"
+        x:Class="HalloweenContestSystem.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        x:Name="RootWindow"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="🎃 Halloween Creature Contest - Cpt S 321 Final Exam"
+        Width="1400" Height="900">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <DockPanel Background="#1E1E1E">
+
+        <!-- MAIN TABS -->
+        <TabControl Background="#252526" 
+                    SelectedIndex="{Binding SelectedTabIndex}"
+                    Margin="10">
+            
+            <!-- TAB 1: PUBLIC VIEW (Features 1-4) -->
+            <TabItem Header="🏠 Public">
+                <Grid ColumnDefinitions="*,2*">
+                    <!-- LEFT: Guest Features -->
+                    <StackPanel Grid.Column="0" Spacing="20" Margin="20">
+                        <!-- REGISTER/LOGIN (Features 1-2) -->
+                        <Border Background="#2D2D30" CornerRadius="8" Padding="20">
+                            <StackPanel Spacing="15">
+                                <TextBlock Text="👤 Register/Login" FontSize="20" FontWeight="Bold" Foreground="#FF6B00"/>
+                                <TextBox Watermark="Full Name" Text="{Binding RegisterName}"/>
+                                <TextBox Watermark="Email" Text="{Binding RegisterEmail}"/>
+                                <TextBox Watermark="Username" Text="{Binding RegisterUserNameInput}"/>
+                                <TextBox Watermark="Password" Text="{Binding RegisterPassword}" PasswordChar="●"/>
+                                <Button Content="Register &amp; Login" Command="{Binding RegisterCommand}"
+                                        Background="#FF6B00" Foreground="White" Height="42" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding RegisterMessage}"
+                                           Foreground="#00FF88"
+                                           Margin="0,5,0,0"
+                                           TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- CREATE CREATURE (Feature 5) -->
+                        <Border Background="#2D2D30" CornerRadius="8" Padding="20" >
+                            <StackPanel Spacing="15">
+                                <TextBlock Text="🧙‍♀️ Create Creature" FontSize="20" FontWeight="Bold" Foreground="#8B00FF"/>
+                                <TextBox Watermark="Creature Name" Text="{Binding CreatureName}"/>
+                                <ComboBox SelectedIndex="{Binding SelectedCreatureTypeIndex}">
+                                    <ComboBoxItem Content="👩‍🦳 Witch"/>
+                                    <ComboBoxItem Content="👻 Ghost"/>
+                                    <ComboBoxItem Content="💀 Skeleton"/>
+                                </ComboBox>
+                                <Button Content="Summon Creature" 
+                                        Command="{Binding CreateCreatureCommand}"
+                                        IsEnabled="{Binding CanCreateCreature}"
+                                        Background="#8B00FF" Foreground="White" Height="42" FontWeight="Bold"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- RIGHT: Public Lists -->
+                    <StackPanel Grid.Column="1" Spacing="20" Margin="20">
+                        <!-- APPROVED CREATURES (Feature 4) -->
+                        <Border Background="#2D2D30" CornerRadius="8" Padding="20">
+                            <StackPanel Spacing="15">
+                                <TextBlock Text="👻 Approved Creatures" FontSize="22" FontWeight="Bold" Foreground="#FF6B00"/>
+                                <ScrollViewer MaxHeight="350">
+                                    <ItemsControl ItemsSource="{Binding ApprovedCreatures}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="models:Creature">
+                                                <Border Background="#3F3F46" CornerRadius="6" Padding="15" Margin="0,5">
+                                                    <StackPanel Spacing="8">
+                                                        <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="Bold" Foreground="White"/>
+                                                        <TextBlock Text="{Binding PerformText}" Foreground="#00FF88" FontStyle="Italic"/>
+                                                        <TextBlock Text="{Binding LaughText}" Foreground="#FF6B00" FontWeight="SemiBold"/>
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- OPEN CONTESTS (Feature 3) -->
+                        <Border Background="#2D2D30" CornerRadius="8" Padding="20">
+                            <StackPanel Spacing="15">
+                                <TextBlock Text="🏆 Open Contests" FontSize="22" FontWeight="Bold" Foreground="#FF6B00"/>
+                                <ScrollViewer MaxHeight="250">
+                                    <ItemsControl ItemsSource="{Binding OpenContests}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="models:Contest">
+                                                <Border Background="#3F3F46" CornerRadius="6" Padding="15" Margin="0,5">
+                                                    <StackPanel Spacing="6">
+                                                        <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold" Foreground="#FFAA33"/>
+                                                        <TextBlock Text="{Binding Description}" Foreground="#CCCCCC" TextWrapping="Wrap"/>
+                                                        <!-- list each criterion instead of just the count -->
+                                                        <TextBlock Text="📊 Criteria:" Foreground="#888888" Margin="0,4,0,0"/>
+                                                        <ItemsControl ItemsSource="{Binding Criteria}">
+                                                            <ItemsControl.ItemTemplate>
+                                                                <DataTemplate>
+                                                                    <TextBlock>
+                                                                        <TextBlock.Text>
+                                                                            <MultiBinding StringFormat="- {0}">
+                                                                                <Binding />
+                                                                            </MultiBinding>
+                                                                        </TextBlock.Text>
+                                                                    </TextBlock>
+                                                                </DataTemplate>
+                                                            </ItemsControl.ItemTemplate>
+                                                        </ItemsControl>
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 2: MY ACCOUNT (Features 6-8, 10) -->
+            <TabItem Header="👤 My Account" IsEnabled="{Binding CurrentUser}">
+                <Grid ColumnDefinitions="*,*" Margin="20">
+                    <!-- MY CREATURES (Feature 6) -->
+                    <Border Grid.Column="0" Background="#2D2D30" CornerRadius="8" Padding="20" Margin="0,0,10,0">
+                        <StackPanel Spacing="20">
+                            <TextBlock Text="🧟 My Creatures" FontSize="24" FontWeight="Bold" Foreground="#FF6B00"/>
+                            <ScrollViewer>
+                                <ItemsControl ItemsSource="{Binding MyCreatures}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="models:Creature">
+                                            <Border Background="#3F3F46" CornerRadius="6" Padding="15" Margin="0,5">
+                                                <StackPanel Spacing="10">
+                                                    <TextBox Text="{Binding Name}" IsEnabled="{Binding IsEditable}"
+                                                             Background="Transparent" BorderThickness="0"
+                                                             Foreground="White" FontSize="16" FontWeight="Bold"/>
+                                                    <!-- PERFECT - NO CONVERTERS NEEDED -->
+                                                    <StackPanel Orientation="Horizontal" Spacing="15">
+                                                        <TextBlock Text="{Binding Status}" Foreground="#888888"/>
+                                                        <TextBlock Text="🔒 Immutable" 
+                                                                   Foreground="Red"
+                                                                   IsVisible="{Binding IsImmutable}"/>
+                                                        <TextBlock Text="✏️ Editable" 
+                                                                   Foreground="LimeGreen"
+                                                                   IsVisible="{Binding !IsImmutable}"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- CONTEST REGISTRATION (Features 7-8) -->
+                    <Border Grid.Column="1" Background="#2D2D30" CornerRadius="8" Padding="20">
+                        <StackPanel Spacing="20">
+                            <TextBlock Text="📝 Contest Registration" FontSize="24" FontWeight="Bold" Foreground="#FF6B00"/>
+                            <ComboBox SelectedItem="{Binding SelectedContestForManagement}" 
+                                      PlaceholderText="Select Contest"
+                                      DisplayMemberBinding="{Binding Name}">
+                                <ComboBox.ItemsSource>
+                                    <Binding Path="OpenContests"/>
+                                </ComboBox.ItemsSource>
+                            </ComboBox>
+                            <ComboBox SelectedItem="{Binding SelectedCreatureToRegister}" 
+                                      PlaceholderText="Select Creature"
+                                      DisplayMemberBinding="{Binding Name}">
+                                <ComboBox.ItemsSource>
+                                    <Binding Path="MyCreatures"/>
+                                </ComboBox.ItemsSource>
+                            </ComboBox>
+                            <StackPanel Orientation="Horizontal" Spacing="15">
+                                <Button Content="📝 Register" 
+                                        Command="{Binding RegisterCreatureCommand}"
+                                        Background="#00AA00" Foreground="White" Height="45"/>
+                                <Button Content="❌ Unregister" 
+                                        Command="{Binding UnregisterCreatureCommand}"
+                                        Background="#AA0000" Foreground="White" Height="45"/>
+                            </StackPanel>
+                            <TextBlock Text="{Binding ContestRegMessage}"
+                                       Foreground="#00FF88"
+                                       Margin="0,5,0,0"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 3: VOTING (Feature 9) -->
+            <TabItem Header="🗳️ Voting" IsEnabled="{Binding CurrentUser}">
+                <Grid ColumnDefinitions="350,*" Margin="20">
+                    <!-- VOTING FORM -->
+                    <Border Grid.Column="0" Background="#2D2D30" CornerRadius="8" Padding="25" Margin="0,0,20,0">
+                        <StackPanel Spacing="20">
+                            <TextBlock Text="🗳️ Cast Your Vote" FontSize="24" FontWeight="Bold" Foreground="#FF6B00"/>
+                            <ComboBox SelectedItem="{Binding SelectedVotingContest}" 
+                                      PlaceholderText="Select Contest"
+                                      DisplayMemberBinding="{Binding Name}">
+                                <ComboBox.ItemsSource>
+                                    <Binding Path="OpenContests"/>
+                                </ComboBox.ItemsSource>
+                            </ComboBox>
+                            <ComboBox SelectedItem="{Binding SelectedVotingCreature}" 
+                                      PlaceholderText="Select Creature"
+                                      DisplayMemberBinding="{Binding Name}">
+                                <ComboBox.ItemsSource>
+                                    <Binding Path="SelectedVotingContest.RegisteredCreatures"/>
+                                </ComboBox.ItemsSource>
+                            </ComboBox>
+                            <ItemsControl ItemsSource="{Binding VotingRatings}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:RatingEntry">
+                                        <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,8">
+                                            <TextBlock Text="{Binding Criterion}"
+                                                       Foreground="White"
+                                                       Width="140"
+                                                       VerticalAlignment="Center"/>
+
+                                            <!-- user types 1–10 -->
+                                            <TextBox Text="{Binding ScoreText}"
+                                                     Width="60"
+                                                     HorizontalContentAlignment="Center"/>
+
+                                            <TextBlock Text="/ 10"
+                                                       Foreground="#FFAA33"
+                                                       VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Button Content="✅ Submit Vote" 
+                                    Command="{Binding SubmitVoteCommand}"
+                                    IsEnabled="{Binding CanSubmitVote}"
+                                    Background="#FF6B00" Foreground="White" Height="45" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding VoteMessage}" Foreground="#00FF88" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- CONTEST PREVIEW -->
+                    <Border Grid.Column="1" Background="#2D2D30" CornerRadius="8" Padding="25">
+                        <StackPanel Spacing="20">
+                            <TextBlock Text="📋 Contest Details" FontSize="24" FontWeight="Bold" Foreground="#FF6B00"/>
+                            <ContentControl Content="{Binding SelectedVotingContest}">
+                                <ContentControl.ContentTemplate>
+                                    <DataTemplate x:DataType="models:Contest">
+                                        <StackPanel Spacing="15">
+                                            <TextBlock Text="{Binding Name}" FontSize="20" FontWeight="Bold" Foreground="White"/>
+                                            <TextBlock Text="{Binding Description}" Foreground="#CCCCCC" TextWrapping="Wrap"/>
+                                            <TextBlock Text="📊 Criteria:" Foreground="#FFAA33" FontWeight="SemiBold"/>
+                                            <ItemsControl ItemsSource="{Binding Criteria}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock>
+                                                            <TextBlock.Text>
+                                                                <MultiBinding StringFormat="- {0}">
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </TextBlock.Text>
+                                                        </TextBlock>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ContentControl.ContentTemplate>
+                            </ContentControl>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 4: ORGANIZER (Features 11-15) -->
+            <TabItem Header="⚙️ Organizer" 
+                     IsVisible="{Binding IsOrganizerLoggedIn}">
+                <Grid ColumnDefinitions="*,*" Margin="20">
+                    <!-- CREATE CONTEST (Feature 11)IsEnabled="{Binding CurrentUser.IsOrganizer}"> -->
+                    <Border Grid.Column="0" Background="#2D2D30" CornerRadius="8" Padding="25" Margin="0,0,20,0">
+                        <StackPanel Spacing="20">
+                            <TextBlock Text="🏆 Create Contest" FontSize="24" FontWeight="Bold" Foreground="#0088FF"/>
+                            <TextBox Watermark="Contest Name" Text="{Binding NewContestName}"/>
+                            <TextBox Watermark="Description" Text="{Binding NewContestDescription}" 
+                                     AcceptsReturn="True" Height="80"/>
+                            <TextBox Watermark="Criteria (comma separated)" Text="{Binding NewContestCriteriaText}"/>
+                            <Button Content="✨ Create Contest" Command="{Binding CreateContestCommand}"
+                                    IsEnabled="{Binding CanCreateContest}"
+                                    Background="#0088FF" Foreground="White" Height="45" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- MANAGE & RESULTS -->
+                    <Border Grid.Column="1" Background="#2D2D30" CornerRadius="8" Padding="25">
+                        <StackPanel Spacing="25">
+                            <TextBlock Text="🔧 Contest Management" FontSize="24" FontWeight="Bold" Foreground="#FF6B00"/>
+                            
+                            <!-- CONTEST ACTIONS -->
+                            <StackPanel>
+                                <ComboBox SelectedItem="{Binding SelectedContestForManagement}" 
+                                          PlaceholderText="Select Contest"
+                                          DisplayMemberBinding="{Binding Name}">
+                                    <ComboBox.ItemsSource>
+                                        <Binding Path="AllContests"/>
+                                    </ComboBox.ItemsSource>
+                                </ComboBox>
+                                <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,15,0,0">
+                                    <Button Content="▶️ Open" Command="{Binding OpenContestCommand}"
+                                            CommandParameter="{Binding SelectedContestForManagement}"
+                                            Background="#00AA00" Foreground="White" Height="40"/>
+                                    <Button Content="⏹️ Cancel" Command="{Binding CancelContestCommand}"
+                                            CommandParameter="{Binding SelectedContestForManagement}"
+                                            Background="#AA0000" Foreground="White" Height="40"/>
+                                    <Button Content="🏅 Finalize" Command="{Binding FinalizeContestCommand}"
+                                            CommandParameter="{Binding SelectedContestForManagement}"
+                                            Background="#FF6B00" Foreground="White" Height="40"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- RESULTS -->
+                            <Border Background="#3F3F46" CornerRadius="6" Padding="15">
+                                <StackPanel Spacing="15">
+                                    <TextBlock Text="📈 Results" FontSize="18" FontWeight="Bold" Foreground="#FFAA33"/>
+                                    <ComboBox SelectedItem="{Binding SelectedContestForResults}" 
+                                              PlaceholderText="Contest"
+                                              DisplayMemberBinding="{Binding Name}">
+                                        <ComboBox.ItemsSource>
+                                            <Binding Path="AllContests"/>
+                                        </ComboBox.ItemsSource>
+                                    </ComboBox>
+                                    <Button Content="Calculate Winners" Command="{Binding ComputeResultsCommand}"
+                                            Background="#8B00FF" Foreground="White" Height="40"/>
+                                    <ScrollViewer MaxHeight="200">
+                                        <ItemsControl ItemsSource="{Binding CurrentResults}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:ContestResult">
+                                                    <Border Background="#4F4F5A" CornerRadius="4" Padding="12" Margin="0,3">
+                                                        <StackPanel Orientation="Horizontal" Spacing="15">
+                                                            <TextBlock Text="{Binding Creature.Name}" 
+                                                                      Foreground="White" FontWeight="SemiBold" FontSize="14"/>
+                                                            <TextBlock Text="{Binding AverageScore, StringFormat='⭐ {0:F2}'}"
+                                                                      Foreground="#FFAA33" FontWeight="Bold" FontSize="14"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </StackPanel>
+                            </Border>
+                            <!-- PENDING CREATURES APPROVAL -->
+                            <Border Background="#3F3F46" CornerRadius="6" Padding="15">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="🧾 Pending Creatures"
+                                               FontSize="18"
+                                               FontWeight="Bold"
+                                               Foreground="#FFAA33"/>
+
+                                    <ItemsControl ItemsSource="{Binding PendingCreatures}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="models:Creature">
+                                                <Border Background="#4F4F5A"
+                                                        CornerRadius="4"
+                                                        Padding="8"
+                                                        Margin="0,3">
+                                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                                        <TextBlock Text="{Binding Name}"
+                                                                   Foreground="White"/>
+                                                        <TextBlock Text="{Binding Owner.Username}"
+                                                                   Foreground="#CCCCCC"
+                                                                   FontStyle="Italic"/>
+                                                        <!-- Approve uses the Window's DataContext command -->
+                                                        <Button Content="Approve"
+                                                                Command="{Binding DataContext.ApproveCreatureCommand,
+                                                                                  ElementName=RootWindow}"
+                                                                CommandParameter="{Binding}"
+                                                                Background="#00AA00"
+                                                                Foreground="White"
+                                                                Height="28"/>
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>
